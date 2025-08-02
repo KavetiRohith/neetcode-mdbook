@@ -1,0 +1,7 @@
+[book]
+title = "NeetCode Solutions"
+authors = ["NeetCode"]
+multilingual = false
+
+[build]
+create-missing = true
