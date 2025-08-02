@@ -1,0 +1,521 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Alien Dictionary - NeetCode Solutions</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">NeetCode Solutions</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="alien-dictionary-"><a class="header" href="#alien-dictionary-"><strong>Alien Dictionary 🧠</strong></a></h1>
+<p><strong>LeetCode Link</strong>: <a href="https://leetcode.com/problems/alien-dictionary/">Alien Dictionary</a></p>
+<p><strong>Difficulty</strong>: Hard</p>
+<h2 id="problem-explanation-"><a class="header" href="#problem-explanation-"><strong>Problem Explanation 📝</strong></a></h2>
+<p>Problem: LeetCode 269 - Alien Dictionary</p>
+<p>Description:
+Given a list of words in the alien language, find the order of the characters in this language.</p>
+<p>The alien language is represented by a given dictionary, which will have words in an arbitrary order.
+Each word consists of lowercase letters ('a' to 'z') and will not have duplicate characters.</p>
+<p>It is guaranteed that no two words in the dictionary have the same ordering of letters.</p>
+<p>If the order is invalid, return an empty string. There may be multiple valid orderings, you should return the smallest one in lexicographical order.</p>
+<p>Intuition:
+This problem can be solved using topological sorting. The given dictionary represents the relationship between characters in the alien language. The order of characters in the alien language can be determined by their relative positions in the words of the dictionary.</p>
+<p>Approach:</p>
+<ol>
+<li>Create a graph to represent the relationship between characters in the alien language.</li>
+<li>Traverse the dictionary and add edges to the graph based on the order of characters in adjacent words.</li>
+<li>Perform topological sorting on the graph to get the order of characters in the alien language.</li>
+<li>Return the result as a string.</li>
+</ol>
+<p>⌛ <strong>Time Complexity:</strong>
+The time complexity of the solution is O(N), where N is the total number of characters in all the words in the dictionary. The reason is that we iterate through each character once to build the graph and perform topological sorting.</p>
+<p>💾 <strong>Space Complexity:</strong>
+The space complexity of the solution is O(1) since we are using a fixed-size array of size 26 to represent the graph.</p>
+<p>Topological Sorting:</p>
+<ul>
+<li>Intuition: Topological sorting is used to find the linear order of vertices in a directed acyclic graph (DAG) such that for every directed edge (u, v), vertex u comes before v in the ordering.</li>
+<li>Approach: We use a depth-first search (DFS) based approach to perform topological sorting. We start from a source vertex (a vertex with no incoming edges) and visit its neighbors recursively. After visiting all the neighbors, we add the current vertex to the result stack. The result stack will contain the vertices in the correct order.</li>
+</ul>
+<h2 id="solutions-"><a class="header" href="#solutions-"><strong>Solutions 💡</strong></a></h2>
+<h3 id="cpp-"><a class="header" href="#cpp-"><strong>Cpp 💻</strong></a></h3>
+<pre><code class="language-cpp">class Solution {
+  public:
+    string alienOrder(vector&lt;string&gt; &amp;words) {
+        // Initialize the graph and indegree array
+        vector&lt;vector&lt;bool&gt;&gt; graph(26, vector&lt;bool&gt;(26, false));
+        vector&lt;int&gt; indegree(26, -1);
+        // Step 1: Build the graph and calculate indegrees
+        buildGraph(words, graph, indegree);
+        // Step 2: Perform topological sorting using DFS
+        string result = topologicalSort(graph, indegree);
+        return result;
+    }
+
+  private:
+    // Helper function to build the graph and calculate indegrees
+    void buildGraph(vector&lt;string&gt; &amp;words, vector&lt;vector&lt;bool&gt;&gt; &amp;graph, vector&lt;int&gt; &amp;indegree) {
+        for (string &amp;word : words) {
+            for (char c : word) {
+                indegree[c - 'a'] = 0;
+            }
+        }
+
+        for (int i = 1; i &lt; words.size(); i++) {
+            string prevWord = words[i - 1];
+            string currWord = words[i];
+            int len = min(prevWord.length(), currWord.length());
+
+            for (int j = 0; j &lt; len; j++) {
+                char prevChar = prevWord[j];
+                char currChar = currWord[j];
+
+                if (prevChar != currChar) {
+                    if (!graph[prevChar - 'a'][currChar - 'a']) {
+                        graph[prevChar - 'a'][currChar - 'a'] = true;
+                        indegree[currChar - 'a']++;
+                    }
+
+                    break;
+                }
+            }
+        }
+    }
+
+    // Helper function for topological sorting using DFS
+    string topologicalSort(vector&lt;vector&lt;bool&gt;&gt; &amp;graph, vector&lt;int&gt; &amp;indegree) {
+        string result = "";
+        stack&lt;char&gt; st;
+
+        for (int i = 0; i &lt; 26; i++) {
+            if (indegree[i] == 0) {
+                st.push('a' + i);
+            }
+        }
+
+        while (!st.empty()) {
+            char curr = st.top();
+            st.pop();
+            result += curr;
+
+            for (int i = 0; i &lt; 26; i++) {
+                if (graph[curr - 'a'][i]) {
+                    indegree[i]--;
+
+                    if (indegree[i] == 0) {
+                        st.push('a' + i);
+                    }
+                }
+            }
+        }
+
+        // If there are still edges in the graph, it means there is a cycle
+        for (int i = 0; i &lt; 26; i++) {
+            if (indegree[i] &gt; 0) {
+                return "";
+            }
+        }
+
+        return result;
+    }
+};
+
+/*
+// Another DFS solution
+
+class Solution {
+public:
+    string alienOrder(vector&lt;string&gt;&amp; words) {
+        unordered_map&lt;char, vector&lt;char&gt;&gt; graph;
+        unordered_map&lt;char, int&gt; indegree;
+
+        // Step 1: Build the graph and calculate indegrees
+        for (string&amp; word : words) {
+            for (char c : word) {
+                indegree[c] = 0;
+            }
+        }
+
+        for (int i = 1; i &lt; words.size(); i++) {
+            string prevWord = words[i - 1];
+            string currWord = words[i];
+            int len = min(prevWord.length(), currWord.length());
+
+            for (int j = 0; j &lt; len; j++) {
+                char prevChar = prevWord[j];
+                char currChar = currWord[j];
+
+                if (prevChar != currChar) {
+                    graph[prevChar].push_back(currChar);
+                    indegree[currChar]++;
+                    break;
+                }
+            }
+        }
+
+        // Step 2: Perform topological sorting using DFS
+        string result;
+        stack&lt;char&gt; st;
+
+        for (const auto&amp; entry : indegree) {
+            if (entry.second == 0) {
+                st.push(entry.first);
+            }
+        }
+
+        while (!st.empty()) {
+            char curr = st.top();
+            st.pop();
+            result += curr;
+
+            for (char next : graph[curr]) {
+                if (--indegree[next] == 0) {
+                    st.push(next);
+                }
+            }
+        }
+
+        return result.size() == indegree.size() ? result : "";
+    }
+};
+*/
+
+/*
+// BFS Solution
+
+class Solution {
+public:
+    string alienOrder(vector&lt;string&gt;&amp; words) {
+        vector&lt;vector&lt;bool&gt;&gt; adjList(26, vector&lt;bool&gt;(26, false));
+        vector&lt;int&gt; indegree(26, -1);
+
+        // Step 1: Build the adjacency list and calculate indegrees
+        buildGraph(words, adjList, indegree);
+
+        // Step 2: Perform topological sorting using BFS
+        string result = topologicalSort(adjList, indegree);
+
+        return result;
+    }
+
+private:
+    // Helper function to build the adjacency list and calculate indegrees
+    void buildGraph(vector&lt;string&gt;&amp; words, vector&lt;vector&lt;bool&gt;&gt;&amp; adjList, vector&lt;int&gt;&amp; indegree) {
+        // Initialize the indegree for all characters
+        for (string&amp; word : words) {
+            for (char c : word) {
+                indegree[c - 'a'] = 0;
+            }
+        }
+
+        // Compare adjacent words to build the adjacency list and update indegrees
+        for (int i = 1; i &lt; words.size(); i++) {
+            string prevWord = words[i - 1];
+            string currWord = words[i];
+            int len = min(prevWord.length(), currWord.length());
+
+            for (int j = 0; j &lt; len; j++) {
+                char prevChar = prevWord[j];
+                char currChar = currWord[j];
+
+                if (prevChar != currChar) {
+                    if (!adjList[prevChar - 'a'][currChar - 'a']) {
+                        adjList[prevChar - 'a'][currChar - 'a'] = true;
+                        indegree[currChar - 'a']++;
+                    }
+                    break;
+                }
+            }
+        }
+    }
+
+    // Helper function for topological sorting using BFS
+    string topologicalSort(vector&lt;vector&lt;bool&gt;&gt;&amp; adjList, vector&lt;int&gt;&amp; indegree) {
+        string result = "";
+
+        queue&lt;char&gt; q;
+        // Add characters with indegree 0 to the queue
+        for (int i = 0; i &lt; 26; i++) {
+            if (indegree[i] == 0) {
+                q.push('a' + i);
+            }
+        }
+
+        // Perform BFS to get the topological ordering
+        while (!q.empty()) {
+            char curr = q.front();
+            q.pop();
+            result += curr;
+
+            for (int i = 0; i &lt; 26; i++) {
+                if (adjList[curr - 'a'][i]) {
+                    indegree[i]--;
+                    if (indegree[i] == 0) {
+                        q.push('a' + i);
+                    }
+                }
+            }
+        }
+
+        // If there are still edges in the graph, it means there is a cycle
+        if (result.length() != 26) {
+            return "";
+        }
+
+        return result;
+    }
+};
+*/
+</code></pre>
+<h3 id="python-"><a class="header" href="#python-"><strong>Python 🐍</strong></a></h3>
+<pre><code class="language-python">from collections import defaultdict, deque
+
+
+class Solution:
+    def alienOrder(self, words: List[str]) -&gt; str:
+        graph = defaultdict(list)
+        in_degree = defaultdict(int)
+
+        for i in range(len(words) - 1):
+            word1, word2 = words[i], words[i + 1]
+            for j in range(min(len(word1), len(word2))):
+                if word1[j] != word2[j]:
+                    graph[word1[j]].append(word2[j])
+                    in_degree[word2[j]] += 1
+                    break
+
+        queue = deque(char for char, indeg in in_degree.items() if indeg == 0)
+        result = []
+
+        while queue:
+            char = queue.popleft()
+            result.append(char)
+            for neighbor in graph[char]:
+                in_degree[neighbor] -= 1
+                if in_degree[neighbor] == 0:
+                    queue.append(neighbor)
+
+        if len(result) &lt; len(in_degree):
+            return ""
+        return "".join(result)
+</code></pre>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../advanced_graphs/swim_in_rising_water.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../advanced_graphs/cheapest_flights_within_k_stops.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../advanced_graphs/swim_in_rising_water.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../advanced_graphs/cheapest_flights_within_k_stops.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

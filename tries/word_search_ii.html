@@ -1,0 +1,456 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Word Search II - NeetCode Solutions</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">NeetCode Solutions</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="word-search-ii-"><a class="header" href="#word-search-ii-"><strong>Word Search II 🧠</strong></a></h1>
+<p><strong>LeetCode Link</strong>: <a href="https://leetcode.com/problems/word-search-ii/">Word Search II</a></p>
+<p><strong>Difficulty</strong>: Hard</p>
+<h2 id="problem-explanation-"><a class="header" href="#problem-explanation-"><strong>Problem Explanation 📝</strong></a></h2>
+<p>Problem: LeetCode 212 - Word Search II</p>
+<p>Description:
+Given an m x n board of characters and a list of words, find all words in the board.
+Each word must be constructed from letters of sequentially adjacent cells, where adjacent cells are horizontally or vertically neighboring.
+The same letter cell may not be used more than once in a word.</p>
+<p>Intuition:
+To find all the words in the board, we can use the Trie data structure to efficiently search for each word. We perform a depth-first search (DFS) starting from each cell on the board, checking if the current sequence of characters forms a valid word in the Trie.</p>
+<p>Approach:</p>
+<ol>
+<li>TrieNode:</li>
+</ol>
+<ul>
+<li>Define a TrieNode class that represents each node in the Trie.</li>
+<li>Each TrieNode has an unordered_map to store the child nodes, representing the lowercase alphabets.</li>
+<li>Each TrieNode also has a boolean flag to indicate if it represents a complete word.</li>
+</ul>
+<ol start="2">
+<li>Build the Trie:</li>
+</ol>
+<ul>
+<li>Construct a Trie by inserting each word from the given list into the Trie.</li>
+</ul>
+<ol start="3">
+<li>DFS Search:</li>
+</ol>
+<ul>
+<li>Perform a depth-first search (DFS) starting from each cell on the board.</li>
+<li>At each cell, check if the current character exists in the Trie and move to the corresponding child node.</li>
+<li>Mark the current cell as visited.</li>
+<li>If the current node represents a complete word, add it to the result.</li>
+<li>Recursively explore the neighboring cells (up, down, left, right).</li>
+<li>Backtrack by unmarking the current cell and removing the last character from the current sequence.</li>
+</ul>
+<ol start="4">
+<li>Word Search II:</li>
+</ol>
+<ul>
+<li>Initialize an empty vector to store the found words.</li>
+<li>Iterate through each cell on the board and perform the DFS search.</li>
+<li>Return the found words as the result.</li>
+</ul>
+<p>⌛ <strong>Time Complexity:</strong></p>
+<ul>
+<li>Building the Trie: O(m), where m is the total number of characters in all words.</li>
+<li>DFS Search: O((m*n)*3^l), where m and n are the dimensions of the board and l is the average length of the words.</li>
+</ul>
+<p>💾 <strong>Space Complexity:</strong></p>
+<ul>
+<li>The space complexity is O(m), where m is the total number of characters in all words (used for constructing the Trie).</li>
+<li>The space complexity of the recursive stack for DFS is O(l), where l is the maximum length of the words.</li>
+</ul>
+<h2 id="solutions-"><a class="header" href="#solutions-"><strong>Solutions 💡</strong></a></h2>
+<h3 id="cpp-"><a class="header" href="#cpp-"><strong>Cpp 💻</strong></a></h3>
+<pre><code class="language-cpp">class TrieNode {
+  public:
+    bool isWord;
+    unordered_map&lt;char, TrieNode *&gt; children; // Map to store the child nodes
+
+    TrieNode() {
+        isWord = false;
+    }
+};
+
+class Solution {
+  public:
+    vector&lt;string&gt; findWords(vector&lt;vector&lt;char&gt;&gt; &amp;board, vector&lt;string&gt; &amp;words) {
+        TrieNode *root = buildTrie(words); // Build the Trie
+        int rows = board.size();
+        int cols = board[0].size();
+        vector&lt;string&gt; result;
+
+        for (int i = 0; i &lt; rows; i++) {
+            for (int j = 0; j &lt; cols; j++) {
+                string currentWord = ""; // Initialize the current word for each cell
+                dfs(board, i, j, root, currentWord, result); // Perform DFS search
+            }
+        }
+
+        return result;
+    }
+
+  private:
+    TrieNode *buildTrie(vector&lt;string&gt; &amp;words) {
+        TrieNode *root = new TrieNode();
+
+        for (string &amp;word : words) {
+            TrieNode *node = root;
+
+            for (char c : word) {
+                if (node-&gt;children.find(c) == node-&gt;children.end()) {
+                    node-&gt;children[c] = new TrieNode();
+                }
+
+                node = node-&gt;children[c];
+            }
+
+            node-&gt;isWord = true;
+        }
+
+        return root;
+    }
+
+    void dfs(vector&lt;vector&lt;char&gt;&gt; &amp;board, int row, int col, TrieNode *node, string &amp;currentWord, vector&lt;string&gt; &amp;result) {
+        if (row &lt; 0 || row &gt;= board.size() || col &lt; 0 || col &gt;= board[0].size() || board[row][col] == '#') {
+            return;
+        }
+
+        char c = board[row][col];
+
+        if (node-&gt;children.find(c) == node-&gt;children.end()) {
+            return;
+        }
+
+        node = node-&gt;children[c];
+        currentWord += c;
+
+        if (node-&gt;isWord) {
+            result.push_back(currentWord); // Add the found word to the result
+            node-&gt;isWord = false; // Mark the word as visited
+        }
+
+        board[row][col] = '#'; // Mark the current cell as visited
+        // Explore the neighboring cells (up, down, left, right)
+        dfs(board, row - 1, col, node, currentWord, result);
+        dfs(board, row + 1, col, node, currentWord, result);
+        dfs(board, row, col - 1, node, currentWord, result);
+        dfs(board, row, col + 1, node, currentWord, result);
+        board[row][col] = c; // Backtrack: unmark the current cell
+        currentWord.pop_back(); // Remove the current character from the current word
+    }
+};
+</code></pre>
+<h3 id="python-"><a class="header" href="#python-"><strong>Python 🐍</strong></a></h3>
+<pre><code class="language-python">from collections import Counter
+from itertools import chain, product
+from typing import List
+
+
+class TrieNode:
+    def __init__(self):
+        self.children = {}  # Store child nodes for each character
+        self.refcnt = 0  # Count of references to this node
+        self.is_word = False  # Flag to indicate if a complete word ends at this node
+        self.is_rev = False  # Flag to indicate if a word should be reversed
+
+
+class Trie:
+    def __init__(self):
+        self.root = TrieNode()  # Initialize the root of the trie
+
+    def insert(self, word, rev):
+        node = self.root
+        for c in word:
+            node = node.children.setdefault(c, TrieNode())
+            node.refcnt += 1
+        node.is_word = True
+        node.is_rev = rev
+
+    def remove(self, word):
+        node = self.root
+        for i, c in enumerate(word):
+            parent = node
+            node = node.children[c]
+
+            if node.refcnt == 1:
+                path = [(parent, c)]
+                for c in word[i + 1 :]:
+                    path.append((node, c))
+                    node = node.children[c]
+                for parent, c in path:
+                    parent.children.pop(c)
+                return
+            node.refcnt -= 1
+        node.is_word = False
+
+
+class Solution:
+    def findWords(self, board: List[List[str]], words: List[str]) -&gt; List[str]:
+        res = []
+        n, m = len(board), len(board[0])
+        trie = Trie()
+
+        # Count characters on the board
+        boardcnt = Counter(chain(*board))
+
+        # Insert words into trie with appropriate orientation
+        for w, wrdcnt in ((w, Counter(w)) for w in words):
+            if any(wrdcnt[c] &gt; boardcnt[c] for c in wrdcnt):
+                continue  # Skip if the word cannot be formed from the board
+            if wrdcnt[w[0]] &lt; wrdcnt[w[-1]]:
+                trie.insert(w, False)
+            else:
+                trie.insert(w[::-1], True)
+
+        def dfs(r, c, parent) -&gt; None:
+            if not (node := parent.children.get(board[r][c])):
+                return
+            path.append(board[r][c])
+            board[r][c] = "#"  # Mark visited cell
+
+            if node.is_word:
+                word = "".join(path)
+                res.append(word[::-1] if node.is_rev else word)
+                trie.remove(word)
+
+            # Explore neighboring cells
+            if r &gt; 0:
+                dfs(r - 1, c, node)
+            if r &lt; n - 1:
+                dfs(r + 1, c, node)
+            if c &gt; 0:
+                dfs(r, c - 1, node)
+            if c &lt; m - 1:
+                dfs(r, c + 1, node)
+
+            board[r][c] = path.pop()  # Backtrack and unmark cell
+
+        path = []
+        for r, c in product(range(n), range(m)):
+            dfs(r, c, trie.root)
+        return res
+</code></pre>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../tries/design_add_and_search_words_data_structure.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../heap_priority_queues.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../tries/design_add_and_search_words_data_structure.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../heap_priority_queues.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

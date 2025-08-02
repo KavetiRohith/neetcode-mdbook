@@ -1,0 +1,418 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Swim in Rising Water - NeetCode Solutions</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">NeetCode Solutions</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="swim-in-rising-water-"><a class="header" href="#swim-in-rising-water-"><strong>Swim in Rising Water 🧠</strong></a></h1>
+<p><strong>LeetCode Link</strong>: <a href="https://leetcode.com/problems/swim-in-rising-water/">Swim in Rising Water</a></p>
+<p><strong>Difficulty</strong>: Hard</p>
+<h2 id="problem-explanation-"><a class="header" href="#problem-explanation-"><strong>Problem Explanation 📝</strong></a></h2>
+<p>Problem: LeetCode 778 - Swim in Rising Water</p>
+<p>Description:
+On an N x N grid, each cell is either empty (0) or blocked (1).
+A move consists of walking from one empty cell to another empty cell adjacent to it
+in one of the 4 cardinal directions (up, down, left, right).
+Time starts at 0, and each time you visit an empty cell, you walk to an adjacent empty
+cell and increase time by 1.
+The grid is said to be unreachable if we cannot walk from the top-left corner of the grid
+(0, 0) to the bottom-right corner of the grid (N-1, N-1) without walking through any
+blocked cells.
+Return the minimum time required to reach the bottom-right corner of the grid, or -1 if
+the grid is unreachable.</p>
+<p>Intuition:
+This problem can be solved using a binary search approach. We can search for the minimum
+time required to reach the bottom-right corner, and then verify if it is possible to
+reach the destination using that time.</p>
+<p>Approach:</p>
+<ol>
+<li>Implement a Depth-First Search (DFS) function that explores the grid to check if it is
+possible to reach the destination within a given time t. The DFS function takes the
+current position (x, y), the time t, the grid, and a visited set to track visited cells.</li>
+<li>In the DFS function, check if the current position is out of bounds or blocked, and
+return false if so.</li>
+<li>Check if the current position is the destination (bottom-right corner) and return true
+if so.</li>
+<li>Mark the current position as visited and recursively call the DFS function for all
+adjacent empty cells (up, down, left, right) with time t as the parameter.</li>
+<li>If any of the recursive calls return true, it means we can reach the destination within
+time t, so return true.</li>
+<li>If none of the recursive calls return true, return false, indicating that it is not
+possible to reach the destination within time t.</li>
+<li>Now, use a binary search to find the minimum time required to reach the destination.
+The search range is from 0 to the maximum height in the grid.</li>
+<li>While the low is less than or equal to the high, calculate the mid as (low + high) / 2
+and call the DFS function with time mid to check if it is possible to reach the
+destination within mid time.</li>
+<li>If the DFS function returns true, it means it is possible to reach the destination
+within mid time, so set high to mid - 1 to search for smaller time.</li>
+<li>Otherwise, set low to mid + 1 to search for larger time.</li>
+<li>After the binary search, return low as the minimum time required to reach the
+destination if reachable, or -1 if unreachable.</li>
+</ol>
+<p>⌛ <strong>Time Complexity:</strong>
+The time complexity of the binary search is O(log N * N), where N is the side length of
+the grid. The DFS function visits all empty cells in the grid, so the overall time
+complexity is O(N^2).</p>
+<p>💾 <strong>Space Complexity:</strong>
+The space complexity is O(N^2) due to the visited set used in the DFS function.</p>
+<h2 id="solutions-"><a class="header" href="#solutions-"><strong>Solutions 💡</strong></a></h2>
+<h3 id="cpp-"><a class="header" href="#cpp-"><strong>Cpp 💻</strong></a></h3>
+<pre><code class="language-cpp">class Solution {
+  public:
+    bool dfs(int x, int y, int t, vector&lt;vector&lt;int&gt;&gt; &amp;grid) {
+        int n = grid.size();
+
+        // Check if current position is out of bounds or blocked
+        if (x &lt; 0 || x &gt;= n || y &lt; 0 || y &gt;= n || grid[x][y] &gt; t) {
+            return false;
+        }
+
+        // Check if current position is destination
+        if (x == n - 1 &amp;&amp; y == n - 1) {
+            return true;
+        }
+
+        int prev = grid[x][y];
+        grid[x][y] = -1; // Mark the cell as visited
+        // Recursively call DFS for all adjacent empty cells
+        bool canReach = dfs(x + 1, y, t, grid) ||
+                        dfs(x - 1, y, t, grid) ||
+                        dfs(x, y + 1, t, grid) ||
+                        dfs(x, y - 1, t, grid);
+        grid[x][y] = prev; // Reset the cell to its original value
+        return canReach;
+    }
+
+    int swimInWater(vector&lt;vector&lt;int&gt;&gt; &amp;grid) {
+        int n = grid.size();
+        int low = 0, high = n * n - 1;
+
+        while (low &lt;= high) {
+            int mid = low + (high - low) / 2;
+
+            // Check if it is possible to reach destination within time mid
+            if (dfs(0, 0, mid, grid)) {
+                high = mid - 1;
+            } else {
+                low = mid + 1;
+            }
+        }
+
+        return low;
+    }
+};
+
+/*
+// Beats 100% Runtime
+
+class Solution {
+public:
+    int swimInWater(vector&lt;vector&lt;int&gt;&gt;&amp; grid) {
+        int n = grid.size();
+        int left = max(grid[0][0], grid[n - 1][n - 1]); // Smallest possible value to start the binary search.
+        int right = n * n - 1; // Largest possible value to end the binary search.
+
+        while (left &lt;= right) {
+            int mid = (left + right) / 2;
+            vector&lt;vector&lt;bool&gt;&gt; visited(n, vector&lt;bool&gt;(n, false));
+            if (dfs(grid, visited, 0, 0, mid)) {
+                // If it's possible to reach the destination with the threshold "mid",
+                // try to find a better (smaller) threshold in the left half of the binary search space.
+                right = mid - 1;
+            } else {
+                // If it's not possible to reach the destination with the threshold "mid",
+                // increase the threshold by searching in the right half of the binary search space.
+                left = mid + 1;
+            }
+        }
+        // At the end of the binary search, "right" will be the smallest threshold that
+        // makes it possible to reach the destination (0-indexed), so return "right + 1".
+        return right + 1;
+    }
+
+private:
+    const vector&lt;int&gt; DIR{0, 1, 0, -1, 0};
+
+    // Depth-First Search function to check if it's possible to reach the destination (bottom-right cell)
+    // from the current cell (i, j) with a maximum threshold of k.
+    bool dfs(vector&lt;vector&lt;int&gt;&gt;&amp; grid, vector&lt;vector&lt;bool&gt;&gt;&amp; visited, int i, int j, int k) {
+        int n = grid.size();
+        if (i == n - 1 &amp;&amp; j == n - 1) {
+            // We reached the destination, return true.
+            return true;
+        }
+        if (visited[i][j]) {
+            // We already visited this cell, return false.
+            return false;
+        }
+        visited[i][j] = true;
+
+        // Explore all possible directions from the current cell.
+        for (int l = 0; l &lt; DIR.size() - 1; ++l) {
+            int x = i + DIR[l];
+            int y = j + DIR[l + 1];
+            if (x &gt;= 0 &amp;&amp; x &lt; n &amp;&amp; y &gt;= 0 &amp;&amp; y &lt; n &amp;&amp; !visited[x][y] &amp;&amp; grid[x][y] &lt;= k) {
+                if (dfs(grid, visited, x, y, k)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+};
+*/
+</code></pre>
+<h3 id="python-"><a class="header" href="#python-"><strong>Python 🐍</strong></a></h3>
+<pre><code class="language-python">class Solution:
+    def swimInWater(self, grid: List[List[int]]) -&gt; int:
+        def dfs(i, j, visited, time):
+            if i &lt; 0 or i &gt;= N or j &lt; 0 or j &gt;= N or visited[i][j] or grid[i][j] &gt; time:
+                return False
+            if i == N - 1 and j == N - 1:
+                return True
+            visited[i][j] = True
+            return (
+                dfs(i + 1, j, visited, time)
+                or dfs(i - 1, j, visited, time)
+                or dfs(i, j + 1, visited, time)
+                or dfs(i, j - 1, visited, time)
+            )
+
+        N = len(grid)
+        left, right = 0, N * N
+
+        while left &lt; right:
+            mid = (left + right) // 2
+            visited = [[False] * N for _ in range(N)]
+            if dfs(0, 0, visited, mid):
+                right = mid
+            else:
+                left = mid + 1
+
+        return left
+</code></pre>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../advanced_graphs/network_delay_time.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../advanced_graphs/alien_dictionary.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../advanced_graphs/network_delay_time.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../advanced_graphs/alien_dictionary.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

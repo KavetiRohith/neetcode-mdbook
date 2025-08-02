@@ -1,0 +1,381 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>N Queens - NeetCode Solutions</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">NeetCode Solutions</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="n-queens-"><a class="header" href="#n-queens-"><strong>N Queens 🧠</strong></a></h1>
+<p><strong>LeetCode Link</strong>: <a href="https://leetcode.com/problems/n-queens/">N Queens</a></p>
+<p><strong>Difficulty</strong>: Hard</p>
+<h2 id="problem-explanation-"><a class="header" href="#problem-explanation-"><strong>Problem Explanation 📝</strong></a></h2>
+<p>Problem: LeetCode 51 - N-Queens</p>
+<p>Description:
+The n-queens puzzle is the problem of placing n queens on an n x n chessboard such that no two queens attack each other.
+Given an integer n, return all distinct solutions to the n-queens puzzle.
+Each solution contains a distinct board configuration of the n-queens' placement, where 'Q' and '.' both indicate a queen and an empty space, respectively.</p>
+<p>Intuition:
+The N-Queens problem can be solved using backtracking. The idea is to place queens on the board row by row, ensuring that no two queens attack each other. We can use a recursive approach to explore all possible placements and backtrack when conflicts arise.</p>
+<p>Approach:</p>
+<ol>
+<li>Define a vector of vectors <code>board</code> to represent the chessboard.</li>
+<li>Define a vector <code>queens</code> to store the column index of the queens placed in each row.</li>
+<li>Define a helper function <code>backtrack</code>:</li>
+</ol>
+<ul>
+<li>If the current row is equal to <code>n</code>, it means all queens have been placed successfully. Add the current <code>board</code> configuration to the <code>result</code> vector.</li>
+<li>Otherwise:</li>
+<li>Iterate through the columns from 0 to <code>n</code>:</li>
+<li>Check if placing a queen at the current position (row, col) is valid (i.e., no conflicts with previously placed queens).</li>
+<li>If it is valid, mark the current position on the <code>board</code> as a queen ('Q') and add the current column to <code>queens</code>.</li>
+<li>Recursively call <code>backtrack</code> for the next row.</li>
+<li>Remove the queen from the <code>board</code> and backtrack by removing the last queen from <code>queens</code>.</li>
+</ul>
+<ol start="4">
+<li>Call the <code>backtrack</code> function with the initial row 0.</li>
+<li>Return the <code>result</code> vector containing all distinct board configurations.</li>
+</ol>
+<p>⌛ <strong>Time Complexity:</strong>
+The time complexity is O(N!), where N is the size of the chessboard (n x n). This is because there are N! possible placements for the queens.</p>
+<p>💾 <strong>Space Complexity:</strong>
+The space complexity is O(N), where N is the size of the chessboard (n x n). This is because we store the <code>board</code>, <code>queens</code>, and the <code>result</code> vector.</p>
+<h2 id="solutions-"><a class="header" href="#solutions-"><strong>Solutions 💡</strong></a></h2>
+<h3 id="cpp-"><a class="header" href="#cpp-"><strong>Cpp 💻</strong></a></h3>
+<pre><code class="language-cpp">class Solution {
+  public:
+    vector&lt;vector&lt;string&gt;&gt; solveNQueens(int n) {
+        vector&lt;vector&lt;string&gt;&gt; result;
+        vector&lt;string&gt; board(n, string(n, '.'));  // Initialize the board with empty spaces
+        vector&lt;int&gt; queens;  // Column indices of the queens in each row
+        backtrack(n, 0, board, queens, result);  // Call the backtrack function to generate all valid solutions
+        return result;
+    }
+
+  private:
+    // Backtracking function to generate all valid solutions
+    void backtrack(int n, int row, vector&lt;string&gt; &amp;board, vector&lt;int&gt; &amp;queens, vector&lt;vector&lt;string&gt;&gt; &amp;result) {
+        if (row == n) {
+            result.push_back(board);  // Add the current valid solution to the result
+            return;
+        }
+
+        for (int col = 0; col &lt; n; ++col) {
+            if (isValidPlacement(row, col, queens)) {
+                board[row][col] = 'Q';  // Place the queen at the current position
+                queens.push_back(col);  // Store the column index of the queen in the current row
+                // Recursively call for the next row
+                backtrack(n, row + 1, board, queens, result);
+                queens.pop_back();  // Remove the last queen from the current row
+                board[row][col] = '.';  // Restore the empty space
+            }
+        }
+    }
+
+    // Function to check if placing a queen at the current position is valid
+    bool isValidPlacement(int row, int col, const vector&lt;int&gt; &amp;queens) {
+        for (int i = 0; i &lt; queens.size(); ++i) {
+            int rowDiff = abs(row - i);
+            int colDiff = abs(col - queens[i]);
+
+            if (rowDiff == 0 || colDiff == 0 || rowDiff == colDiff) {
+                return false;  // Found a queen in the same row, same column, or diagonal
+            }
+        }
+
+        return true;  // No conflicting queens found, placement is valid
+    }
+};
+</code></pre>
+<h3 id="python-"><a class="header" href="#python-"><strong>Python 🐍</strong></a></h3>
+<pre><code class="language-python">class Solution:
+    def solveNQueens(self, n: int) -&gt; List[List[str]]:
+        def is_safe(row, col):
+            # Check for conflicts with previous rows
+            for prev_row in range(row):
+                if board[prev_row][col] == "Q":
+                    return False
+                if (
+                    col - (row - prev_row) &gt;= 0
+                    and board[prev_row][col - (row - prev_row)] == "Q"
+                ):
+                    return False
+                if (
+                    col + (row - prev_row) &lt; n
+                    and board[prev_row][col + (row - prev_row)] == "Q"
+                ):
+                    return False
+            return True
+
+        def place_queen(row):
+            if row == n:
+                result.append(["".join(row) for row in board])
+                return
+
+            for col in range(n):
+                if is_safe(row, col):
+                    board[row][col] = "Q"
+                    place_queen(row + 1)
+                    board[row][col] = "."
+
+        board = [["." for _ in range(n)] for _ in range(n)]
+        result = []
+        place_queen(0)
+        return result
+
+
+# class Solution:
+#     def solveNQueens(self, n: int) -&gt; List[List[str]]:
+#         result = []  # List to store solutions
+#         board = [['.'] * n for _ in range(n)]  # Chessboard representation
+#         left_diagonal = [False] * (2 * n - 1)  # Left diagonals availability
+#         right_diagonal = [False] * (2 * n - 1)  # Right diagonals availability
+#         column = [False] * n  # Columns availability
+
+#         def backtrack(row):
+#             if row == n:
+#                 solution = ["".join(row) for row in board]  # Convert the board to a solution format
+#                 result.append(solution)
+#                 return
+
+#             for col in range(n):
+#                 # Check if placing a queen in the current position is valid
+#                 if column[col] or left_diagonal[row - col] or right_diagonal[row + col]:
+#                     continue
+
+#                 # Place a queen and mark unavailable positions
+#                 board[row][col] = 'Q'
+#                 column[col] = left_diagonal[row - col] = right_diagonal[row + col] = True
+
+#                 # Move to the next row
+#                 backtrack(row + 1)
+
+#                 # Backtrack: Reset the board and availability
+#                 board[row][col] = '.'
+#                 column[col] = left_diagonal[row - col] = right_diagonal[row + col] = False
+
+#         backtrack(0)  # Start the backtracking process from the first row
+#         return result
+</code></pre>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../backtracking/letter_combinations_of_a_phone_number.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../graphs.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../backtracking/letter_combinations_of_a_phone_number.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../graphs.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

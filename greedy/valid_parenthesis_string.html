@@ -1,0 +1,362 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Valid Parenthesis String - NeetCode Solutions</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">NeetCode Solutions</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="valid-parenthesis-string-"><a class="header" href="#valid-parenthesis-string-"><strong>Valid Parenthesis String 🧠</strong></a></h1>
+<p><strong>LeetCode Link</strong>: <a href="https://leetcode.com/problems/valid-parenthesis-string/">Valid Parenthesis String</a></p>
+<p><strong>Difficulty</strong>: Medium</p>
+<h2 id="problem-explanation-"><a class="header" href="#problem-explanation-"><strong>Problem Explanation 📝</strong></a></h2>
+<p>Problem: LeetCode 678 - Valid Parenthesis String</p>
+<p>Description:
+Given a string s containing only three types of characters: '(', ')', and '*',
+return true if s is valid.</p>
+<p>The string is valid if the following conditions are met:</p>
+<ul>
+<li>Any left parenthesis '(' must have a corresponding right parenthesis ')'.</li>
+<li>Any right parenthesis ')' must have a corresponding left parenthesis '('.</li>
+<li>Left parenthesis '(' must go before the corresponding right parenthesis ')'.</li>
+<li>'*' could be treated as a single right parenthesis ')' or a single left parenthesis '(' or an empty string.</li>
+</ul>
+<p>Intuition:
+To check the validity of the given string, we can use a greedy approach along with two stacks.
+We will keep two stacks, one to store the indices of the left parenthesis '(' and another to store the indices of the '<em>' encountered so far.
+At any point, if we encounter a right parenthesis ')', we will first try to match it with the topmost left parenthesis in the left stack.
+If the left stack is empty, we will try to match it with the topmost '</em>' in the '<em>' stack.
+If both stacks are empty, we can't find a matching parenthesis, and the string is invalid.
+Otherwise, we continue to pop the matched parenthesis and '</em>' from their respective stacks until we find a match or both stacks become empty.
+If after processing the entire string, both stacks are empty, the string is valid.</p>
+<p>Approach:</p>
+<ol>
+<li>Initialize two stacks to store the indices of left parenthesis '(' and '*' encountered so far.</li>
+<li>Iterate through the string.</li>
+<li>If we encounter '(', push its index into the left stack.</li>
+<li>If we encounter '<em>', push its index into the '</em>' stack.</li>
+<li>If we encounter ')':</li>
+</ol>
+<ul>
+<li>If the left stack is not empty, pop the topmost index from the left stack as it matches the current ')'.</li>
+<li>Otherwise, if the '<em>' stack is not empty, pop the topmost index from the '</em>' stack as it can act as a right parenthesis.</li>
+<li>If both stacks are empty, return false as we can't find a matching parenthesis.</li>
+</ul>
+<ol start="6">
+<li>After processing the entire string, we have some left parenthesis '(' and '<em>' without matches. Now, we need to match each remaining '(' with a '</em>' (if possible).
+To do this, we can pop pairs of '(' and '<em>' from their respective stacks until either of them becomes empty.
+If the left stack becomes empty first, it means we have matched all '(' with '</em>'. If the '<em>' stack becomes empty first, it means we have some '</em>' left without matches.
+We can ignore the '*' after matching all possible '(' as they can act as an empty string.</li>
+<li>If both stacks become empty during this process, return true, indicating that the string is valid.</li>
+<li>If any of the stacks still has elements, it means we can't find a match for some left parenthesis, and the string is invalid.</li>
+</ol>
+<p>⌛ <strong>Time Complexity:</strong>
+The time complexity is O(n), where n is the length of the string.</p>
+<p>💾 <strong>Space Complexity:</strong>
+The space complexity is O(n), as in the worst case, both stacks can have all elements of the string.</p>
+<h2 id="solutions-"><a class="header" href="#solutions-"><strong>Solutions 💡</strong></a></h2>
+<h3 id="cpp-"><a class="header" href="#cpp-"><strong>Cpp 💻</strong></a></h3>
+<pre><code class="language-cpp">class Solution {
+  public:
+    bool checkValidString(string s) {
+        stack&lt;int&gt; leftStack, starStack;
+
+        for (int i = 0; i &lt; s.length(); ++i) {
+            if (s[i] == '(') {
+                leftStack.push(i);
+            } else if (s[i] == '*') {
+                starStack.push(i);
+            } else {
+                if (!leftStack.empty()) {
+                    leftStack.pop();
+                } else if (!starStack.empty()) {
+                    starStack.pop();
+                } else {
+                    return false;
+                }
+            }
+        }
+
+        while (!leftStack.empty() &amp;&amp; !starStack.empty()) {
+            if (leftStack.top() &gt; starStack.top()) {
+                return false;
+            }
+
+            leftStack.pop();
+            starStack.pop();
+        }
+
+        return leftStack.empty();
+    }
+};
+
+/*
+class Solution {
+public:
+    bool checkValidString(string s) {
+        int leftOpen = 0; // Keep track of possible open parentheses
+        int leftMin = 0; // Minimum possible open parentheses
+        for (char c : s) {
+            if (c == '(') {
+                leftOpen++;
+                leftMin++;
+            } else if (c == ')') {
+                leftOpen--;
+                leftMin = max(leftMin - 1, 0); // Ensure leftMin doesn't go negative
+            } else { // c == '*'
+                leftOpen++;
+                leftMin = max(leftMin - 1, 0); // Ensure leftMin doesn't go negative
+            }
+
+            if (leftOpen &lt; 0) {
+                return false; // If there are too many closing parentheses, return false
+            }
+        }
+        return leftMin == 0; // Check if all open parentheses can be matched
+    }
+};
+*/
+</code></pre>
+<h3 id="python-"><a class="header" href="#python-"><strong>Python 🐍</strong></a></h3>
+<pre><code class="language-python">class Solution:
+    def checkValidString(self, s: str) -&gt; bool:
+        lower = upper = 0
+
+        for char in s:
+            if char == "(":
+                lower += 1
+                upper += 1
+            elif char == ")":
+                lower = max(lower - 1, 0)
+                upper -= 1
+            else:  # char == '*'
+                lower = max(lower - 1, 0)
+                upper += 1
+
+            if upper &lt; 0:
+                return False
+
+        return lower == 0
+</code></pre>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../greedy/partition_labels.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../intervals.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../greedy/partition_labels.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../intervals.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

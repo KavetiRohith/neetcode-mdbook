@@ -1,0 +1,390 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Cheapest Flights Within K Stops - NeetCode Solutions</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">NeetCode Solutions</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="cheapest-flights-within-k-stops-"><a class="header" href="#cheapest-flights-within-k-stops-"><strong>Cheapest Flights Within K Stops 🧠</strong></a></h1>
+<p><strong>LeetCode Link</strong>: <a href="https://leetcode.com/problems/cheapest-flights-within-k-stops/">Cheapest Flights Within K Stops</a></p>
+<p><strong>Difficulty</strong>: Medium</p>
+<h2 id="problem-explanation-"><a class="header" href="#problem-explanation-"><strong>Problem Explanation 📝</strong></a></h2>
+<p>Problem: LeetCode 787 - Cheapest Flights Within K Stops</p>
+<p>Description:
+There are n cities connected by m flights. Each flight starts from city u and arrives at city v with a price w.
+Now given all the cities and flights, together with starting city src and the destination dst, your task is to find the cheapest price from src to dst with at most k stops. If there is no such route, return -1.</p>
+<p>Intuition:
+This problem can be solved using Dijkstra's algorithm with some modifications. Instead of stopping at the destination city, we need to find the cheapest price to reach the destination city within k stops. Therefore, we will modify Dijkstra's algorithm to allow k stops.</p>
+<p>Approach:</p>
+<ol>
+<li>Create an adjacency list to represent the graph where the key is the source city, and the value is a list of pairs containing the destination city and the price of the flight.</li>
+<li>Use priority queue to implement Dijkstra's algorithm.</li>
+<li>Push the starting city "src" into the priority queue with cost 0 and stops 0.</li>
+<li>While the priority queue is not empty, do the following:</li>
+</ol>
+<ul>
+<li>Pop the top element from the priority queue.</li>
+<li>If the popped element is the destination city "dst", return the cost as the answer.</li>
+<li>If the number of stops is less than or equal to "k", then iterate through the neighbors of the current city, and push them into the priority queue with updated cost and stops.</li>
+</ul>
+<ol start="5">
+<li>If we reach this point, it means there is no valid route, so return -1.</li>
+</ol>
+<p>⌛ <strong>Time Complexity:</strong>
+The time complexity of the Dijkstra's algorithm is O((E + V) * log(V)), where E is the number of flights and V is the number of cities. In the worst case, we can have E = V^2, so the time complexity is O((V^2) * log(V)).</p>
+<p>💾 <strong>Space Complexity:</strong>
+The space complexity is O(E + V), where E is the number of flights and V is the number of cities. We use an adjacency list to represent the graph.</p>
+<h2 id="solutions-"><a class="header" href="#solutions-"><strong>Solutions 💡</strong></a></h2>
+<h3 id="cpp-"><a class="header" href="#cpp-"><strong>Cpp 💻</strong></a></h3>
+<pre><code class="language-cpp">class Solution {
+  public:
+    int findCheapestPrice(int n, vector&lt;vector&lt;int&gt;&gt; &amp;flights, int src, int dst, int K) {
+        vector&lt;vector&lt;pair&lt;int, int&gt;&gt;&gt; adjList(n);
+
+        for (const auto &amp;flight : flights) {
+            adjList[flight[0]].emplace_back(flight[1], flight[2]);
+        }
+
+        // Initialize the cheapestCost vector with (n x K+1) dimensions and set all values to infinity
+        vector&lt;vector&lt;int&gt;&gt; cheapestCost(n, vector&lt;int&gt;(K + 2, INT_MAX));
+        priority_queue&lt;vector&lt;int&gt;, vector&lt;vector&lt;int&gt;&gt;, greater&lt;vector&lt;int&gt;&gt;&gt; pq;
+        pq.push({0, src, 0});
+        cheapestCost[src][0] = 0; // Cost to reach source with 0 stops is 0
+
+        while (!pq.empty()) {
+            vector&lt;int&gt; cur = pq.top();
+            pq.pop();
+            int cost = cur[0];
+            int city = cur[1];
+            int stops = cur[2];
+
+            if (city == dst) {
+                return cost;
+            }
+
+            if (stops &lt;= K) {
+                for (const auto &amp;neighbor : adjList[city]) {
+                    int neighborCity = neighbor.first;
+                    int neighborCost = neighbor.second;
+
+                    // Prune if the cost exceeds the current minimum cost
+                    if (cost + neighborCost &gt;= cheapestCost[neighborCity][stops + 1]) {
+                        continue;
+                    }
+
+                    pq.push({cost + neighborCost, neighborCity, stops + 1});
+                    cheapestCost[neighborCity][stops + 1] = cost + neighborCost;
+                }
+            }
+        }
+
+        return -1;
+    }
+};
+
+/*
+class Solution {
+public:
+    int findCheapestPrice(int n, vector&lt;vector&lt;int&gt;&gt;&amp; flights, int src, int dst, int k) {
+        // Create an adjacency list to represent the graph
+        vector&lt;pair&lt;int, int&gt;&gt; adj[n];
+        for (int i = 0; i &lt; flights.size(); i++) {
+            adj[flights[i][0]].push_back({flights[i][1], flights[i][2]});
+        }
+
+        // Create a cost array to store the minimum cost to reach each node
+        vector&lt;int&gt; cost(n, 1e9);
+        queue&lt;vector&lt;int&gt;&gt; q; // Each entry contains: {stops, node, cost}
+
+        cost[src] = 0; // Initialize the cost to reach the source node as 0
+        q.push({0, src, 0}); // Push the source node with 0 stops and cost 0 into the queue
+
+        while (!q.empty()) {
+            auto v = q.front();
+            q.pop();
+
+            // If the number of stops exceeds k, skip this node
+            if (v[0] &gt; k) {
+                continue;
+            }
+
+            for (auto it : adj[v[1]]) {
+                int nbr = it.first; // Neighbor node
+                int cst = it.second; // Cost to reach the neighbor node
+
+                // If the new cost is less than the current recorded cost to reach the neighbor
+                if (v[2] + cst &lt; cost[nbr]) {
+                    cost[nbr] = v[2] + cst; // Update the minimum cost to reach the neighbor
+                    q.push({v[0] + 1, nbr, cost[nbr]}); // Push the neighbor with the updated cost and one more stop into the queue
+                }
+            }
+        }
+
+        // If the cost to reach the destination is not infinity, return the cost
+        if (cost[dst] != 1e9) {
+            return cost[dst];
+        }
+
+        // Otherwise, return -1 (destination is not reachable)
+        return -1;
+    }
+};
+*/
+</code></pre>
+<h3 id="python-"><a class="header" href="#python-"><strong>Python 🐍</strong></a></h3>
+<pre><code class="language-python">import heapq
+import math
+from typing import List
+
+
+class Solution:
+    def findCheapestPrice(
+        self, n: int, flights: List[List[int]], src: int, dst: int, max_stops: int
+    ) -&gt; int:
+        graph = [[] for _ in range(n)]
+        min_heap = [
+            (0, src, max_stops + 1)
+        ]  # (total_cost, current_city, remaining_stops)
+        distances = [[math.inf] * (max_stops + 2) for _ in range(n)]
+
+        for u, v, w in flights:
+            graph[u].append((v, w))
+
+        while min_heap:
+            total_cost, current_city, remaining_stops = heapq.heappop(min_heap)
+            if current_city == dst:
+                return total_cost
+            if remaining_stops &gt; 0:
+                for neighbor, cost in graph[current_city]:
+                    new_cost = total_cost + cost
+                    if new_cost &lt; distances[neighbor][remaining_stops - 1]:
+                        distances[neighbor][remaining_stops - 1] = new_cost
+                        heapq.heappush(
+                            min_heap, (new_cost, neighbor, remaining_stops - 1)
+                        )
+
+        return -1
+</code></pre>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../advanced_graphs/alien_dictionary.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../1_d_dynamic_programming.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../advanced_graphs/alien_dictionary.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../1_d_dynamic_programming.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>
